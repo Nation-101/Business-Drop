@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Drop: Diagnose &amp; Improve Your Business</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    
+    <header class="site-header">
+      <span class="header-star">🪂</span>
+      <div>
+        <div class="header-title">Business Drop</div>
+        <div class="header-sub">Diagnose &amp; improve your business</div>
+      </div>
+    </header>
+
+    
+    <section class="sky-zone" id="sky" aria-label="Skydiver selection area">
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="horizon-line" aria-hidden="true"></div>
+      <div class="sky-fade" aria-hidden="true"></div>
+      <p class="sky-hint">Select a skydiver to reveal their challenge</p>
+      <div class="diver-grid" id="dg"></div>
+    </section>
+
+    
+    <section class="mid-zone" aria-live="polite">
+      <div class="panel-idle" id="panelIdle">
+        Click any skydiver above to see the full diagnosis ↑
+      </div>
+      <div class="panel-inner" id="panel">
+        <div class="ph">
+          <span class="ph-icon" id="pIcon" aria-hidden="true"></span>
+          <div>
+            <h2 class="ph-title" id="pTitle"></h2>
+            <span class="tag" id="pTag"></span>
+          </div>
+          <button class="close-x" onclick="closePanel()" aria-label="Close insight panel">
+            ✕ close
+          </button>
+        </div>
+        <p class="ilabel">The problem</p>
+        <p class="itext" id="pProb"></p>
+        <hr class="divhr" />
+        <p class="ilabel">Business impact</p>
+        <p class="itext" id="pImpact"></p>
+        <hr class="divhr" />
+        <p class="ilabel">Actionable solutions</p>
+        <ul class="sols" id="pSols"></ul>
+      </div>
+    </section>
+
+    
+    <section class="bottom-zone">
+      <div class="tabs" role="tablist">
+        <button class="tbtn on" role="tab" aria-selected="true"  onclick="tab('submit', this)">Report a challenge</button>
+        <button class="tbtn"    role="tab" aria-selected="false" onclick="tab('view', this)">View submissions</button>
+      </div>
+
+      
+      <div class="tab-pane on" id="tp-submit">
+        <p class="sec-title">Add your own business challenge</p>
+        <p class="sec-sub">Describe a problem your business faces — it will appear as a new skydiver in the sky above.</p>
+        <div class="fgroup">
+          <label for="finput">Challenge title</label>
+          <input type="text" id="finput" placeholder="e.g. High staff turnover" maxlength="80" autocomplete="off" />
+        </div>
+        <div class="fgroup">
+          <label for="fdesc">Description</label>
+          <textarea id="fdesc" placeholder="Describe the problem and its impact on your business..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="doSubmit()">Launch into the sky 🪂</button>
+        <div class="toast-bar" id="toast">Challenge added — check the sky above!</div>
+      </div>
+
+      
+      <div class="tab-pane" id="tp-view">
+        <p class="sec-title">Submitted challenges</p>
+        <div id="subList" style="margin-top: 0.75rem;">
+          <div class="empty">No submissions yet.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
